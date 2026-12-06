@@ -32,6 +32,18 @@ class Lease(models.Model):
         ('cancelled', 'Cancelled'),
     ], string='Status', default='draft', required=True)
 
+    notes = fields.Text(string='Notes')
+
+    def GetTenantName(self):
+        for lease in self:
+                lease.notes=lease.tenant_id.name
+            
+        
+
+    def MarkAsDraft(self):
+        for lease in self:
+            lease.state = 'draft'
+
     def MarkAsActive(self):
         for lease in self:
             lease.state = 'active'
@@ -39,6 +51,14 @@ class Lease(models.Model):
     def MarkAsAtRisk(self):
             for lease in self:
                  self.state = 'at_risk'
+
+    def MarkAsExpired(self):
+        for lease in self:
+            lease.state = 'expired'
+
+    def MarkAsCancelled(self):
+        for lease in self:
+            lease.state = 'cancelled'
         
             
 

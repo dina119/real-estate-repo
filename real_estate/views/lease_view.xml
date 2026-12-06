@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Property List View (Tree) -->
-    <record id="view_property_tree" model="ir.ui.view">
+    <!-- Lease List View (Tree) -->
+    <record id="view_lease_tree" model="ir.ui.view">
         <field name="name">real_estate.lease.tree</field>
         <field name="model">real_estate.lease</field>
         <field name="arch" type="xml">
-            <tree string="Properties">
+            <tree string="Leases">
                 <field name="name"/>
                 <field name="property_id"/>
                 <field name="tenant_id"/>
@@ -18,18 +18,41 @@
     </record>
     
 
-     <!-- Property Form View -->
+     <!-- Lease Form View -->
     <record id="view_lease_form" model="ir.ui.view">
         <field name="name">real_estate.lease.form</field>
         <field name="model">real_estate.lease</field>
         <field name="arch" type="xml">
             <form string="Lease">
 
-                <header>
-                    <field name="state" widget="statusbar"/>
-                    <button name="MarkAsActive" string="Mark as Active" type="object" class="oe_highlight"/>
-                    <button name="MarkAsAtRisk" string="Mark as At Risk" type="object" class="oe_highlight"/>
-                </header>
+               <header>
+                <button name="GetTenantName" string="Get Tenant Name" type="object" class="oe_highlight"/>
+    <field name="state" widget="statusbar"/>
+
+<!-- Active button only display on draft state -->
+    <button name="MarkAsActive"
+            string="Mark as Active"
+            type="object"
+            invisible="state != 'draft'"/>
+
+<!-- Risk display on active mode only -->
+    <button name="MarkAsAtRisk"
+            string="Mark as At Risk"
+            type="object"
+            invisible="state != 'active'"/>
+
+<!-- only display on active and at_risk state -->
+    <button name="MarkAsExpired"
+            string="Mark as Expired"
+            type="object"
+            invisible="state not in ['active', 'at_risk']"/>
+
+<!-- only display on draft, active and at_risk state -->
+    <button name="MarkAsCancelled"
+            string="Mark as Cancelled"
+            type="object"
+            invisible="state not in ['draft', 'active', 'at_risk']"/>
+</header>
                 <sheet>
                     <div class="oe_title">
                         <h1>
@@ -59,12 +82,17 @@
                             <field name="deposit_paid"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
     </record>
 
-         <!-- Property Kanban View -->
+         <!-- Lease Kanban View -->
     <record id="view_lease_kanban" model="ir.ui.view">
         <field name="name">real_estate.lease.kanban</field>
         <field name="model">real_estate.lease</field>
@@ -113,7 +141,7 @@
             </kanban>
         </field>
     </record>
-    <!-- Property Action (Links views together) -->
+    <!-- Lease Action (Links views together) -->
     <record id="action_lease" model="ir.actions.act_window">
         <field name="name">Leases</field>
         <field name="res_model">real_estate.lease</field>
@@ -126,7 +154,8 @@
     </record>
 
 
-         <!-- Property Search View -->
+
+         <!-- Lease Search View -->
     <record id="view_lease_search" model="ir.ui.view">
         <field name="name">real_estate.lease.search</field>
         <field name="model">real_estate.lease</field>

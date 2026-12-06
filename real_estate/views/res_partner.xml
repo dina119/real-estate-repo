@@ -27,11 +27,30 @@
                 <attribute name="string">Tax</attribute>
                 
             </xpath> 
+
+         
             
              
 
    
         </field>
     </record>
+
+       <!-- partner Search View -->
+     <record id="view_partner_search_inherit" model="ir.ui.view">
+        <field name="name">real_estate.res_partner.search.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+
+                 <xpath expr="//search" position="inside">
+               
+                <filter string="Is Tenant" name="Is_Tenant" domain="[('Is_Tenant', '=', True)]"/>
+                 
+            </xpath>
+                
+                
+        </field>
+    </record>   
 
 </odoo>
