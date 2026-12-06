@@ -24,3 +24,22 @@ class Lease(models.Model):
     monthly_rent = fields.Float(string='Monthly Rent', required=True)
     deposit_paid = fields.Float(string='Deposit Paid')
 
+    state = fields.Selection([
+        ('draft', 'Draft'),
+        ('active', 'Active'),
+        ('at_risk', 'At Risk'),
+        ('expired', 'Expired'),
+        ('cancelled', 'Cancelled'),
+    ], string='Status', default='draft', required=True)
+
+    def MarkAsActive(self):
+        for lease in self:
+            lease.state = 'active'
+        
+    def MarkAsAtRisk(self):
+            for lease in self:
+                 self.state = 'at_risk'
+        
+            
+
+

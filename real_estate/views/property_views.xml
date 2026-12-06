@@ -20,11 +20,30 @@
     
 
      <!-- Property Form View -->
-    <record id="view_property_form" model="ir.ui.view">
+    <record id="view_property_form_new" model="ir.ui.view">
         <field name="name">real_estate.property.form</field>
         <field name="model">real_estate.property</field>
         <field name="arch" type="xml">
             <form string="Property">
+                <header>
+                    <button name="mark_as_available"
+                        string="Mark as Available"
+                        type="object"
+                        invisible="available"
+                        class="oe_highlight"/>
+
+                    <button name="mark_as_unavailable"
+                        string="Mark as Unavailable"
+                        type="object"
+                        invisible="not available"
+                        class="oe_highlight"/>
+                    <button name="get_available_properties"
+                        string="get available properties"
+                        type="object"
+                        class="oe_highlight"/>
+
+                    
+                </header>               
                 <sheet>
                     <div class="oe_title">
                         <h1>

@@ -12,7 +12,8 @@ class resPartner(models.Model):
         ('commercial', 'Commercial'),
     ], string='Property Type', required=True) 
 
-
+    Is_Tenant=fields.Boolean(string='Is Tenant', default=False)    
+    
     def toggle_active(self):
         res = super(resPartner, self).toggle_active()
         for rec in self:

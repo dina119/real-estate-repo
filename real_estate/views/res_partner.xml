@@ -1,0 +1,37 @@
+<odoo>
+
+    <record id="crm_partner_view_form_inherit" model="ir.ui.view">
+        <field name="name">crm.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="Is_Tenant"/>
+                
+                 
+            </xpath>  
+
+            <xpath expr="//field[@name='phone']" position="attributes">
+            
+                <attribute name="required">True</attribute>
+                
+            </xpath> 
+            <xpath expr="//field[@name='email']" position="attributes">
+            
+                <attribute name="readonly">True</attribute>
+                
+            </xpath> 
+
+              <xpath expr="//field[@name='vat']" position="attributes">
+            
+                <attribute name="string">Tax</attribute>
+                
+            </xpath> 
+            
+             
+
+   
+        </field>
+    </record>
+
+</odoo>
