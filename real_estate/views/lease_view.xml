@@ -26,9 +26,10 @@
             <form string="Lease">
 
                <header>
-                <button name="GetTenantName" string="Get Tenant Name" type="object" class="oe_highlight"/>
+                <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
     <field name="state" widget="statusbar"/>
 
+   
 <!-- Active button only display on draft state -->
     <button name="MarkAsActive"
             string="Mark as Active"
@@ -41,11 +42,6 @@
             type="object"
             invisible="state != 'active'"/>
 
-<!-- only display on active and at_risk state -->
-    <button name="MarkAsExpired"
-            string="Mark as Expired"
-            type="object"
-            invisible="state not in ['active', 'at_risk']"/>
 
 <!-- only display on draft, active and at_risk state -->
     <button name="MarkAsCancelled"
@@ -68,7 +64,8 @@
                         </group>
 
                         <group>
-                            <field name="start_date"/>
+                           
+                            <field name="start_date" />
                         </group>
                          <group>
                             <field name="end_date"/>
@@ -88,9 +85,15 @@
                         </page>
                     </notebook>
                 </sheet>
+            <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
+
 
          <!-- Lease Kanban View -->
     <record id="view_lease_kanban" model="ir.ui.view">

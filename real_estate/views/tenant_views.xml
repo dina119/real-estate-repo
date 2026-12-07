@@ -11,8 +11,10 @@
                 <field name="phone"/>
                 <field name="mobile"/>
                 <field name="city"/>
+                <field name="property_type"/>
                 <field name="date_joined"/>
                 <field name="date_of_birth"/>
+                <field name="age"/>
                 <field name="notes"/>
                 <field name="active"/>
             </tree>
@@ -56,11 +58,18 @@
                         <group>
                             <field name="city"/>
                         </group>
+
+                         <group>
+                            <field name="property_type"/>
+                        </group>
                          <group>
                             <field name="date_of_birth"/>
                         </group>
                          <group>
                             <field name="date_joined"/>
+                        </group>
+                        <group>
+                            <field name="age"/>
                         </group>
                         <group>
                             <field name="active"/>
@@ -74,6 +83,12 @@
                         </page>
                     </notebook>
                 </sheet>
+
+                 <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
