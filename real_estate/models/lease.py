@@ -69,7 +69,14 @@ class Lease(models.Model):
         vals['name'] = self.env['ir.sequence'].next_by_code('real_estate.lease')
         vals['start_date'] = fields.Date.today()
         vals['monthly_rent'] = property.price
-        vals['deposit_paid'] = 10/100 *  property.price
+
+        if self.env.user.has_group('real_estate.group_property_manager'):
+             vals['deposit_paid'] = 20/100 *  property.price
+        
+        elif self.env.user.has_group('real_estate.group_agent'):
+             vals['deposit_paid'] = 10/100 *  property.price
+                  
+        
         vals['notes']=tenant.name,property.price,property.name
         vals['end_date'] = fields.Date.add(fields.Date.today(), months=12)
         

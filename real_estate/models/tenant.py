@@ -1,5 +1,6 @@
 from odoo import models, fields, api
 from odoo.exceptions import UserError
+from odoo.exceptions import AccessError
 
 class Tenant(models.Model):
     _name = 'real_estate.tenant'
@@ -28,6 +29,8 @@ class Tenant(models.Model):
 
     def Get_Tenant_Name(self):
         """Mark property as available"""
+        if not self.env.user.has_group('real_estate.group_tenant_manager'):
+            raise AccessError("Only tenant Managers can mark tenan name as available.")
         for record in self:
             if record.active==True:
                 record.write({'notes': 'is active',})

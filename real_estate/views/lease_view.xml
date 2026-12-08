@@ -40,7 +40,9 @@
     <button name="MarkAsAtRisk"
             string="Mark as At Risk"
             type="object"
-            invisible="state != 'active'"/>
+            invisible="state != 'active'" 
+            groups="real_estate.group_property_manager"
+            />
 
 
 <!-- only display on draft, active and at_risk state -->
