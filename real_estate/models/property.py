@@ -12,6 +12,12 @@ class Property(models.Model):
     available = fields.Boolean(string='Available', default=True, index=True) 
     square_feet = fields.Float(string='Square Feet', required=True)
     Agent_id = fields.Many2one('res.users', string='Agent', required=True, index=True)
+    lease_ids = fields.One2many('real_estate.lease', 'property_id', string='Leases')    
+    
+    monthly_revenue = fields.Float(
+        string="Monthly Revenue",
+        compute='_compute_monthly_revenue'
+    )
     property_type = fields.Selection([
         ('apartment', 'Apartment'),
         ('house', 'House'),
@@ -36,6 +42,16 @@ class Property(models.Model):
         print("Available Properties:", available_properties.mapped('name'))  
         for record in self:
             record.write({'description':available_properties.mapped('name') ,})
+
+    @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
+    def _compute_monthly_revenue(self):
+        for record in self:
+            # This filters and sums - reads related records
+            active_leases = record.lease_ids.filtered(
+                lambda l: l.state != 'expired' and l.state != 'cancelled'
+            )
+            record.monthly_revenue = sum(active_leases.mapped('monthly_rent'))
+
 
 
 
