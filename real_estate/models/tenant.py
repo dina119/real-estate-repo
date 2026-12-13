@@ -19,6 +19,8 @@ class Tenant(models.Model):
     age=fields.Integer(string='Age')
     notes = fields.Text(string='Notes')
     active = fields.Boolean(string='Active', default=True)
+    paid_amount=fields.Float(string='Paid Amount',compute='_compute_paid_amount')
+    lease_ids = fields.One2many('real_estate.lease', 'tenant_id', string='Leases')    
     property_type = fields.Selection([
         ('apartment', 'Apartment'),
         ('house', 'House'),
@@ -62,6 +64,22 @@ class Tenant(models.Model):
              'notes': 'Not villa',
              })
         return super().copy(default)
+
+    @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
+    def _compute_paid_amount(self):
+        for record in self:
+            # This filters and sums - reads related records
+            active_leases = record.lease_ids.filtered(
+                lambda l: l.state == 'active' 
+            )
+            record.paid_amount = sum(active_leases.mapped('monthly_rent'))
+
+
+    @api.onchange('property_type')
+    def _onchange_proprerty_type(self):
+         if self.property_type :
+              self.notes=self.property_type
+
              
         
 

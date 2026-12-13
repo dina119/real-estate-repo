@@ -13,6 +13,7 @@
                 <field name="city"/>
                 <field name="property_type"/>
                 <field name="date_joined"/>
+                <field name="paid_amount"/>
                 <field name="date_of_birth"/>
                 <field name="age"/>
                 <field name="notes"/>

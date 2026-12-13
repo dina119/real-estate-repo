@@ -110,8 +110,12 @@ class Lease(models.Model):
         for record in self:
             if record.state == 'active' and record.start_date and record.end_date:
                 record.is_active = record.start_date <= today <= record.end_date
+                
             else:
                 record.is_active = False
+                
+                
+
 
     @api.onchange('monthly_rent')
     def _onchange_monthly_rent(self):
