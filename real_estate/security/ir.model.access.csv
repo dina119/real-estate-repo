@@ -5,3 +5,6 @@ access_tenant_agent,tenant.agent,model_real_estate_tenant,group_agent,1,1,1,0
 access_tenant_manager,tenant.manager,model_real_estate_tenant,group_tenant_manager,1,1,1,1
 access_lease_manager,lease.manager,model_real_estate_lease,group_lease_manager,1,1,1,1
 access_lease_agent,lease.agent,model_real_estate_lease,group_lease,1,1,1,0
+access_lease_payment_user,lease.payment.user,model_lease_payment,base.group_user,1,1,1,1
+access_payment_methods_user,payment.methods.user,model_payment_methods,base.group_user,1,1,1,1
+access_maintenance_user,maintanance.user,model_maintenance_request,base.group_user,1,1,1,1

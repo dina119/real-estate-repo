@@ -20,7 +20,9 @@ class Tenant(models.Model):
     notes = fields.Text(string='Notes')
     active = fields.Boolean(string='Active', default=True)
     paid_amount=fields.Float(string='Paid Amount',compute='_compute_paid_amount')
-    lease_ids = fields.One2many('real_estate.lease', 'tenant_id', string='Leases')    
+    lease_ids = fields.One2many('real_estate.lease', 'tenant_id', string='Leases')   
+    lease_count=fields.Integer(string="Lease Count", compute='_get_leases') 
+     
     property_type = fields.Selection([
         ('apartment', 'Apartment'),
         ('house', 'House'),
@@ -79,6 +81,34 @@ class Tenant(models.Model):
     def _onchange_proprerty_type(self):
          if self.property_type :
               self.notes=self.property_type
+
+    @api.depends('lease_ids')
+    def _get_leases(self):
+        for lease  in self:
+            lease.lease_count=len(lease.lease_ids)
+
+    def action_view_lease(self, leases=False):
+        if not leases:
+            leases = self.mapped('lease_ids')
+        action = self.env['ir.actions.actions']._for_xml_id('real_estate.action_view_lease')
+        if len(leases) > 1:
+            action['domain'] = [('id', 'in', leases.ids)]
+        elif len(leases) == 1:
+            form_view = [(self.env.ref('real_estate.view_lease_form').id, 'form')]
+            if 'views' in action:
+                action['views'] = form_view + [(state,view) for state,view in action['views'] if view != 'form']
+            else:
+                action['views'] = form_view
+            action['res_id'] = leases.id
+        else:
+            action = {'type': 'ir.actions.act_window_close'}
+
+        context = {
+            'default_move_type': 'out_lease',
+        }
+        action['context'] = context
+        return action
+
 
              
         

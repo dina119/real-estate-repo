@@ -39,6 +39,11 @@
    
                 </header>  
                 <sheet>
+                      <div class="oe_button_box" name="button_box">
+                    <button name="action_view_lease" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="lease_count == 0">
+                        <field name="lease_count" widget="statinfo" string="Leases"/>
+                    </button>
+                </div>
                     <div class="oe_title">
                         <h1>
                             <field name="name" placeholder="Tenant Name"/>
@@ -78,9 +83,17 @@
                     </group>
                 
                   
-                    <notebook>
-                        <page string="Notes">
-                            <field name="notes"/>
+                  <notebook>
+                     
+                        <page string="Leases">
+                            <field name="lease_ids"  readonly="1">
+                                <tree create="false" delete="false" no_open="true">
+                                    <field name="name"/>
+                                    <field name="tenant_id"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                </tree>
+                            </field>                                
                         </page>
                     </notebook>
                 </sheet>
@@ -156,4 +169,10 @@
             </p>
         </field>
     </record>
+
+    <record id="action_view_lease" model="ir.actions.act_window">
+    <field name="name">Leases</field>
+    <field name="res_model">real_estate.lease</field>
+    <field name="view_mode">tree,form</field>
+</record>
 </odoo>
