@@ -24,6 +24,9 @@ class Lease(models.Model):
     end_date = fields.Date(string='End Date')
     monthly_rent = fields.Float(string='Monthly Rent', required=True)
     deposit_paid = fields.Float(string='Deposit Paid')
+    payments_ids= fields.One2many('lease.payment', 'lease_id', string='Payments')
+    total_amount = fields.Float(string='Total Amount', compute='_compute_total_amount')
+
 
     state = fields.Selection([
         ('draft', 'Draft'),
@@ -63,25 +66,9 @@ class Lease(models.Model):
 
     @api.model
     def create(self, vals):
-        """Override create to generate lease reference"""
-        
-        property = self.env['real_estate.property'].browse(vals['property_id'])
-        tenant=self.env['real_estate.tenant'].browse(vals['tenant_id'])
-
-        vals['name'] = self.env['ir.sequence'].next_by_code('real_estate.lease')
-        vals['start_date'] = fields.Date.today()
-        vals['monthly_rent'] = property.price
-        vals['created_by'] = self.env.user.id
-       
-        if self.env.user.has_group('real_estate.group_property_manager')or self.env.user.has_group('real_estate.group_lease_manager') :
-             vals['deposit_paid'] = 20/100 *  property.price
-        
-        elif self.env.user.has_group('real_estate.group_agent')or self.env.user.has_group('real_estate.group_lease'):
-             vals['deposit_paid'] = 10/100 *  property.price
-                  
-        
-        vals['notes']=tenant.name,property.price,property.name,self.env.user.name
-        #vals['end_date'] = fields.Date.add(fields.Date.today(), months=12)
+        """Override create to generate maintenance request reference"""
+     
+        vals['name'] = self.env['ir.sequence'].next_by_code('real_estate.maintenance_request')
         
         return super(Lease, self).create(vals)
 
@@ -123,8 +110,9 @@ class Lease(models.Model):
         if self.monthly_rent and not self.deposit_paid:
             self.deposit_paid = self.monthly_rent
 
-   
+    @api.depends('payments_ids','payments_ids.amount')
+    def _compute_total_amount(self):
+         for lease in self:
+             lease.total_amount = sum(lease.payments_ids.mapped('amount'))       
         
-            
-
-
+    

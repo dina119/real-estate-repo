@@ -6,7 +6,7 @@ class MaintenanceRequest(models.Model):
     _description = 'Property Maintenance Request'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     
-    name = fields.Char()
+    name = fields.Char(readonly=True, default='New')
     property_id = fields.Many2one(related='lease_id.property_id', store=True)
     lease_id = fields.Many2one('real_estate.lease',domain="[('state', '=', 'active')]")
     tenant_id = fields.Many2one(related='lease_id.tenant_id', store=True)
@@ -65,5 +65,16 @@ class MaintenanceRequest(models.Model):
     #         if vals['scheduled_date'] < fields.Date.today():
     #             raise ValidationError("Scheduled date cannot be in the past.")
     #     return super(MaintenanceRequest, self).create(vals)
+
+    @api.model
+    def create(self, vals):
+        """Override create to generate lease reference"""
+    
+
+        vals['name'] = self.env['ir.sequence'].next_by_code('real_estate.maintenance_request')
+        
+        
+        return super(MaintenanceRequest, self).create(vals)
+
 
 

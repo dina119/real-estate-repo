@@ -8,3 +8,5 @@ access_lease_agent,lease.agent,model_real_estate_lease,group_lease,1,1,1,0
 access_lease_payment_user,lease.payment.user,model_lease_payment,base.group_user,1,1,1,1
 access_payment_methods_user,payment.methods.user,model_payment_methods,base.group_user,1,1,1,1
 access_maintenance_user,maintanance.user,model_maintenance_request,base.group_user,1,1,1,1
+access_maintenance_wizard_user,maintanance_wizard.user,model_maintenance_request_wizard,base.group_user,1,1,1,1
+access_payment_wizard_user,payment_wizard.user,model_payment_wizard,base.group_user,1,1,1,1

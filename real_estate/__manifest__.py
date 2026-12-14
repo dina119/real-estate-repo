@@ -31,10 +31,13 @@ Long description of module's purpose
         'views/payment.xml',
         'views/crm_lead_view.xml',
         'views/tenant_views.xml',
+        'wizard/maintenance_request_wizard.xml',
+        'wizard/payment_wizard.xml',
         'views/lease_view.xml',
         'views/maintenance.xml',
         'views/res_partner.xml',
         'views/menu.xml',
+        
         
     ],
     # only loaded in demonstration mode
