@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ 
+    <!-- Listing Page Template -->
+    <template id="tenant_listing_page" name="tenant Listings">
+        <t t-call="website.layout">
+            <t t-set="head_title">Available Tenants</t>
+            <div id="wrap" class="oe_structure">
+                <div class="container mt-5">
+                    <h1 class="text-center mb-4">Available Tenants</h1>
+                    
+                
+                    <!-- Property Grid -->
+                    <div class="row">
+                        <t t-if="not tenants">
+                            <div class="col-12 text-center">
+                                <p class="text-muted">No properties found matching your criteria.</p>
+                            </div>
+                        </t>
+                        
+                        <t t-foreach="tenants" t-as="tenant">
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 property-card">
+                                   
+                                
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <t t-esc="tenant.name"/>
+                                        </h5>
+                                        <!-- City removed -->
+                                        <p class="card-text">
+                                            <strong>email:</strong> <span t-field="tenant.email"/><br/>
+                                            <strong>Phone:</strong> <t t-esc="tenant.phone"/><br/>
+                                            <strong>city:</strong> <t t-esc="tenant.city"/> sqft
+                                        </p>
+                                     
+                                    </div>
+                               
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    
+  
+
+</odoo>

@@ -67,6 +67,9 @@
                           <group>
                             <field name="property_type"/>
                         </group>
+                        <group>
+                            <field name="image_1920" widget="image"/>
+                        </group>
 
                         <group>
                             <field name="price" groups="real_estate.group_property_manager"/>

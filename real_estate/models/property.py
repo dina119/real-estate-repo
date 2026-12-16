@@ -17,7 +17,11 @@ class Property(models.Model):
     lease_ids = fields.One2many('real_estate.lease', 'property_id', string='Leases')   
     # invoice_count = fields.Integer(string="Invoice Count", compute='_get_invoiced')
     lease_count=fields.Integer(string="Lease Count", compute='_get_leases') 
-    
+    image_1920 = fields.Image(string="Property Image", max_width=1920, max_height=1920)
+    created_date=fields.Datetime(string="Created Date", default=fields.Datetime.now, readonly=True)
+    bathrooms=fields.Integer(string='Bathrooms', required=True)
+    available_from=fields.Datetime()
+    deposit_required=fields.Float(string='Deposit Required', required=True)
     monthly_revenue = fields.Float(
         string="Monthly Revenue",
         compute='_compute_monthly_revenue'
