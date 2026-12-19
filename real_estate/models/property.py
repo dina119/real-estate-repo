@@ -135,7 +135,11 @@ class Property(models.Model):
         return action
        
 
-     
+    def _cron_increase_rent(self):
+        """Scheduled action - increase rent for all properties by 10%"""
+        for property in self.search([]):
+            new_rent = property.price * 1.10
+            property.write({'price': new_rent})
 
     
 

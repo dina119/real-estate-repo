@@ -1,0 +1,95 @@
+<odoo>
+      <record id="email_template_payment_upcoming" model="mail.template">
+            <field name="name">Lease: Upcoming Payment Reminder</field>
+            <field name="model_id" ref="real_estate.model_real_estate_lease"/>
+            <field name="subject">Upcoming Rent Payment for {{ object.property_id.name }}</field>
+            <field name="email_from">{{ (object.property_id.Agent_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.tenant_id.email }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Dear <t t-out="object.tenant_id.name"/>,<br/><br/>
+                        This is a friendly reminder that your rent payment for <strong><t t-out="object.property_id.name"/></strong> 
+                        is due on <strong><t t-out="object.next_payment_date"/></strong>.<br/><br/>
+                        Amount Due: <strong><t t-out="object.monthly_rent"/></strong><br/><br/>
+                        Please ensure the payment is made by the due date to avoid any late fees.<br/><br/>
+                        Best regards,<br/>
+                        <t t-out="object.property_id.Agent_id.name or 'Real Estate Management'"/>
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+
+<record id="email_template_maintenance" model="mail.template">
+
+    <field name="name">Maintenance: Requests Reminder</field>
+
+    <field name="model_id" ref="base.model_res_users"/>
+
+    <field name="subject">Your Maintenance Requests</field>
+
+    <field name="email_from">{{ user.email_formatted }}</field>
+
+    <field name="email_to">{{ object.email }}</field>
+
+    <field name="body_html" type="html">
+
+        <div style="margin: 0px; padding: 0px;">
+
+            <p style="font-size: 13px;">
+                Dear <t t-out="object.name"/>,
+                <br/><br/>
+
+                Here is the list of your maintenance requests:
+                <br/><br/>
+            </p>
+
+            <table style="width: 100%; border-collapse: collapse;"
+                   border="1"
+                   cellpadding="5">
+
+                <thead>
+                    <tr>
+                        <th>Tenant Name</th>
+                        <th>Date</th>
+                        <th>Tenant Phone</th>
+                        <th>Issue Type</th>
+                    </tr>
+                </thead>
+
+             
+<tbody>
+    
+        <tr>
+          <t t-foreach="object.env['maintenance.request'].sudo().search([('assigned_to', '=', object.id)])" t-as="request">
+    <tr>
+        <td><t t-out="request.tenant_id.name"/></td>
+        <td>  <t t-out="datetime.date.today()"/></td>
+        <td><t t-out="request.tenant_phone"/></td>
+        <td>
+            <t t-out="dict(request._fields['issue_type'].selection).get(request.issue_type)"/>
+        </td>
+    </tr>
+</t>
+        </tr>
+    
+</tbody>
+
+            </table>
+
+            <p style="font-size: 13px;">
+                <br/>
+                Best regards,
+                <br/>
+                Real Estate Management
+            </p>
+
+        </div>
+
+    </field>
+
+    <field name="auto_delete" eval="False"/>
+
+</record>
+</odoo>

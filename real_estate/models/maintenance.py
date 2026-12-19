@@ -1,5 +1,6 @@
 from odoo import models, fields, api
 from odoo.exceptions import AccessError , ValidationError
+from datetime import timedelta
 
 class MaintenanceRequest(models.Model):
     _name = 'maintenance.request'
@@ -10,7 +11,7 @@ class MaintenanceRequest(models.Model):
     property_id = fields.Many2one(related='lease_id.property_id', store=True)
     lease_id = fields.Many2one('real_estate.lease',domain="[('state', '=', 'active')]")
     tenant_id = fields.Many2one(related='lease_id.tenant_id', store=True)
-    
+    last_reminder_sent = fields.Date(string='Last Reminder Sent', readonly=True)
     issue_type = fields.Selection([
         ('plumbing', 'Plumbing'),
         ('electrical', 'Electrical'),
@@ -76,5 +77,67 @@ class MaintenanceRequest(models.Model):
         
         return super(MaintenanceRequest, self).create(vals)
 
+    def _cron_auto_complete_maintenance(self):
+        """Scheduled action - complete maintenance requests whose scheduled date has passed"""
+
+        today = fields.Date.today()
+
+        complete_schedule_date = self.search([
+            ('scheduled_date', '<', today)
+        ])
+
+        if complete_schedule_date:
+            for request in complete_schedule_date:
+                request.write({'state': 'done'})
+
+        requests_without_date = self.search([
+            ('scheduled_date', '=', False)
+        ])
+
+        if requests_without_date:
+            for request in requests_without_date:
+                request.write({
+                    'scheduled_date': today + timedelta(days=1),
+                    'state': 'in_progress'
+                })
+
+    # def _cron_send_email_reminder(self):
+    #     template_xml_id='real_estate.email_template_maintenance'
+    #     if not template_xml_id:
+    #         return
+            
+    #     template = self.env.ref(template_xml_id, raise_if_not_found=False)
+    #     if not template:
+    #         return
+    #     user=self.env.user
+    #     maintenance_requests=self.search([ ('assigned_to','=',user.id)])
+    #     for maintenance in maintenance_requests:
+    #         if not maintenance.assigned_to.email:
+    #             maintenance.message_post(body="Could not send reminder: maintenance worker has no email.")
+    #             continue
+    #         template.send_mail(maintenance.id, force_send=True)
+    #         maintenance.last_reminder_sent = fields.Date.today()
 
 
+
+    
+    
+      
+    @api.model
+    def _cron_send_email_reminder(self):
+
+        template_xml_id = 'real_estate.email_template_maintenance'
+        template = self.env.ref(template_xml_id, raise_if_not_found=False)
+        if not template:
+            return
+        requests = self.sudo().search([('assigned_to', '!=', False) ])
+        users = requests.mapped('assigned_to')
+        for user in users:
+            if not user.email:
+                continue
+            user_requests = self.sudo().search([ ('assigned_to', '=', user.id)])
+            mail_id = template.sudo().send_mail(user.id, force_send=True)
+
+            if mail_id:
+                for request in user_requests:
+                    request.message_post( body=f"Email sent to maintenance user {user.name}." )
