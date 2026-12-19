@@ -22,6 +22,7 @@ class Tenant(models.Model):
     paid_amount=fields.Float(string='Paid Amount',compute='_compute_paid_amount')
     lease_ids = fields.One2many('real_estate.lease', 'tenant_id', string='Leases')   
     lease_count=fields.Integer(string="Lease Count", compute='_get_leases') 
+    user_id = fields.Many2one('res.users', string='Related User', index=True)
      
     property_type = fields.Selection([
         ('apartment', 'Apartment'),

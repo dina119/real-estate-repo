@@ -18,7 +18,7 @@ Long description of module's purpose
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base','crm','mail','website'],
+    'depends': ['base','crm','mail','website','portal'],
 
     # always loaded
     'data': [
@@ -31,6 +31,9 @@ Long description of module's purpose
         'views/property_views.xml',
         'views/property_templates.xml',
         'views/tenant_templates.xml',
+        'views/lease_portal_templates.xml',
+        'views/maintenance_portal_templates.xml',
+        'views/payment_portal_templates.xml',
         'views/payment.xml',
         'views/crm_lead_view.xml',
         'views/tenant_views.xml',

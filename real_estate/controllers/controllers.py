@@ -150,4 +150,97 @@ class PropertyController(http.Controller):
         except Exception as e:
             return {'success': False, 'error': str(e)}        
 
+class RealEstatePortal(CustomerPortal):
 
+    def _prepare_portal_layout_values(self):
+        values = super(RealEstatePortal, self)._prepare_portal_layout_values()
+
+        # Get current tenant
+        tenant = request.env['real_estate.tenant'].sudo().search([
+            ('user_id', '=', request.env.user.id)
+        ], limit=1)
+
+        # Get current user ID
+        user_id = request.env.user.id
+
+        # Initialize counts
+        lease_count = 0
+        payment_count = 0
+
+        # Get maintenance requests count for current user
+        maintenance_count = request.env['maintenance.request'].sudo().search_count([
+            ('assigned_to', '=', user_id)
+        ])
+
+        if tenant:
+            lease_count = request.env['real_estate.lease'].sudo().search_count([
+                ('tenant_id', '=', tenant.id)
+            ])
+
+            payment_count = request.env['lease.payment'].sudo().search_count([
+                ('lease_id.tenant_id', '=', tenant.id)
+            ])
+
+        values.update({
+            'lease_count': lease_count,
+            'payment_count': payment_count,
+            'maintenance_count': maintenance_count,
+            'tenant': tenant,
+        })
+
+        return values
+
+    @http.route(['/my/leases', '/my/leases/page/<int:page>'], type='http', auth='user', website=True)
+    def portal_my_leases(self, page=1, **kw):
+        values = self._prepare_portal_layout_values()
+        tenant = values.get('tenant')
+        if not tenant:
+            # values.update({
+            #     'leases': request.env['real_estate.lease'].sudo().browse(),
+            # })
+            return request.render('real_estate.portal_my_leases', values)
+
+        leases = request.env['real_estate.lease'].sudo().search([
+            ('tenant_id', '=', tenant.id)
+        ], order='start_date desc')
+        values.update({
+            'leases': leases,
+        })
+        return request.render('real_estate.portal_my_leases', values)
+    
+    @http.route(['/my/payments', '/my/payments/page/<int:page>'], type='http', auth='user', website=True)
+    def portal_my_payments(self, page=1, **kw):
+        values = self._prepare_portal_layout_values()
+        tenant = values.get('tenant')
+        if not tenant:
+            # values.update({
+            #     'payments': request.env['real_estate.payments'].sudo().browse(),
+            # })
+            return request.render('real_estate.portal_my_payments', values)
+
+        payments = request.env['lease.payment'].sudo().search([
+            ('lease_id.tenant_id', '=', tenant.id)
+        ])
+        values.update({
+            'payments': payments,
+        })
+        return request.render('real_estate.portal_my_payments', values)
+
+    @http.route(['/my/maintenance', '/my/maintenance/page/<int:page>'],type='http',auth='user',website=True)
+    def portal_my_maintenance(self, page=1, **kw):
+
+        values = self._prepare_portal_layout_values()
+        user_id = request.env.user.id
+        maintenance = request.env['maintenance.request'].sudo().search([
+            ('assigned_to', '=', user_id)
+        ])
+
+        values.update({
+            'maintenance': maintenance,
+            'maintenance_user': request.env.user,
+        })
+
+        return request.render(
+            'real_estate.portal_my_maintenance_request',
+            values
+        )
