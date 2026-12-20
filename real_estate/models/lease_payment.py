@@ -1,6 +1,6 @@
 
 from odoo import models, fields, api
-from odoo.exceptions import AccessError
+from odoo.exceptions import UserError
 
 class LeasePayment(models.Model):
     _name = 'lease.payment'
@@ -25,5 +25,12 @@ class LeasePayment(models.Model):
 
         vals['name'] = self.env['ir.sequence'].next_by_code('real_estate.lease_payment')
         return super(LeasePayment, self).create(vals)
+
+    @api.constrains('payment_methods_id','lease_id.tenant_id.prefered_payment_methods')
+    def _check_payment_method(self):
+        for record in self:
+            if record.payment_methods_id.id != record.lease_id.tenant_id.prefered_payment_methods.id:
+                raise UserError(" Tenant prefer to pay using " + record.lease_id.tenant_id.name )
    
+                
     

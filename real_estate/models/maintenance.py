@@ -136,7 +136,7 @@ class MaintenanceRequest(models.Model):
             if not user.email:
                 continue
             user_requests = self.sudo().search([ ('assigned_to', '=', user.id)])
-            mail_id = template.sudo().send_mail(user.id, force_send=True)
+            template.sudo().send_mail(user.id, force_send=True)
 
             if mail_id:
                 for request in user_requests:

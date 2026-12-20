@@ -1,5 +1,5 @@
 <odoo>
-      <record id="email_template_payment_upcoming" model="mail.template">
+        <record id="email_template_payment_upcoming" model="mail.template">
             <field name="name">Lease: Upcoming Payment Reminder</field>
             <field name="model_id" ref="real_estate.model_real_estate_lease"/>
             <field name="subject">Upcoming Rent Payment for {{ object.property_id.name }}</field>
@@ -21,75 +21,75 @@
             <field name="auto_delete" eval="False"/>
         </record>
 
-<record id="email_template_maintenance" model="mail.template">
+        <record id="email_template_maintenance" model="mail.template">
 
-    <field name="name">Maintenance: Requests Reminder</field>
+            <field name="name">Maintenance: Requests Reminder</field>
 
-    <field name="model_id" ref="base.model_res_users"/>
+            <field name="model_id" ref="base.model_res_users"/>
 
-    <field name="subject">Your Maintenance Requests</field>
+            <field name="subject">Your Maintenance Requests</field>
 
-    <field name="email_from">{{ user.email_formatted }}</field>
+            <field name="email_from">{{ user.email_formatted }}</field>
 
-    <field name="email_to">{{ object.email }}</field>
+            <field name="email_to">{{ object.email }}</field>
 
-    <field name="body_html" type="html">
+            <field name="body_html" type="html">
 
-        <div style="margin: 0px; padding: 0px;">
+                <div style="margin: 0px; padding: 0px;">
 
-            <p style="font-size: 13px;">
-                Dear <t t-out="object.name"/>,
-                <br/><br/>
+                    <p style="font-size: 13px;">
+                        Dear <t t-out="object.name"/>,
+                        <br/><br/>
 
-                Here is the list of your maintenance requests:
-                <br/><br/>
-            </p>
+                        Here is the list of your maintenance requests:
+                        <br/><br/>
+                    </p>
 
-            <table style="width: 100%; border-collapse: collapse;"
-                   border="1"
-                   cellpadding="5">
+                    <table style="width: 100%; border-collapse: collapse;"
+                        border="1"
+                        cellpadding="5">
 
-                <thead>
-                    <tr>
-                        <th>Tenant Name</th>
-                        <th>Date</th>
-                        <th>Tenant Phone</th>
-                        <th>Issue Type</th>
-                    </tr>
-                </thead>
+                        <thead>
+                            <tr>
+                                <th>Tenant Name</th>
+                                <th>Date</th>
+                                <th>Tenant Phone</th>
+                                <th>Issue Type</th>
+                            </tr>
+                        </thead>
 
-             
-<tbody>
-    
-        <tr>
-          <t t-foreach="object.env['maintenance.request'].sudo().search([('assigned_to', '=', object.id)])" t-as="request">
-    <tr>
-        <td><t t-out="request.tenant_id.name"/></td>
-        <td>  <t t-out="datetime.date.today()"/></td>
-        <td><t t-out="request.tenant_phone"/></td>
-        <td>
-            <t t-out="dict(request._fields['issue_type'].selection).get(request.issue_type)"/>
-        </td>
-    </tr>
-</t>
-        </tr>
-    
-</tbody>
+                    
+        <tbody>
+            
+                <tr>
+                <t t-foreach="object.env['maintenance.request'].sudo().search([('assigned_to', '=', object.id)])" t-as="request">
+            <tr>
+                <td><t t-out="request.tenant_id.name"/></td>
+                <td>  <t t-out="datetime.date.today()"/></td>
+                <td><t t-out="request.tenant_phone"/></td>
+                <td>
+                    <t t-out="dict(request._fields['issue_type'].selection).get(request.issue_type)"/>
+                </td>
+            </tr>
+        </t>
+                </tr>
+            
+        </tbody>
 
-            </table>
+                    </table>
 
-            <p style="font-size: 13px;">
-                <br/>
-                Best regards,
-                <br/>
-                Real Estate Management
-            </p>
+                    <p style="font-size: 13px;">
+                        <br/>
+                        Best regards,
+                        <br/>
+                        Real Estate Management
+                    </p>
 
-        </div>
+                </div>
 
-    </field>
+            </field>
 
-    <field name="auto_delete" eval="False"/>
+            <field name="auto_delete" eval="False"/>
 
-</record>
+        </record>
 </odoo>

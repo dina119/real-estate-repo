@@ -1,7 +1,7 @@
 from odoo import models, fields, api
 from odoo.exceptions import UserError
 from odoo.exceptions import AccessError
-
+from odoo.exceptions import ValidationError
 class Tenant(models.Model):
     _name = 'real_estate.tenant'
     _inherit = ['mail.thread', 'mail.activity.mixin']
@@ -16,14 +16,17 @@ class Tenant(models.Model):
     city = fields.Char(string='City')
     date_joined = fields.Date(string='Date Joined', default=fields.Date.today, readonly=True)
     date_of_birth = fields.Date(string='Date of Birth',tracking=True)
-    age=fields.Integer(string='Age')
+    age=fields.Integer(string='Age',compute='_compute_age')
     notes = fields.Text(string='Notes')
     active = fields.Boolean(string='Active', default=True)
     paid_amount=fields.Float(string='Paid Amount',compute='_compute_paid_amount')
     lease_ids = fields.One2many('real_estate.lease', 'tenant_id', string='Leases')   
     lease_count=fields.Integer(string="Lease Count", compute='_get_leases') 
     user_id = fields.Many2one('res.users', string='Related User', index=True)
-     
+    prefered_payment_methods = fields.Many2one(
+    'payment.methods',
+    string='Payment Method'
+   )
     property_type = fields.Selection([
         ('apartment', 'Apartment'),
         ('house', 'House'),
@@ -31,7 +34,9 @@ class Tenant(models.Model):
         ('commercial', 'Commercial'),
     ], string='Property Type', required=True )
 
-
+    _sql_constraints = [
+        ('email_unique', 'UNIQUE(email)', 'Email must be unique! This email is already registered.'),
+    ]
     def Get_Tenant_Name(self):
         """Mark property as available"""
         if not self.env.user.has_group('real_estate.group_tenant_manager'):
@@ -52,11 +57,11 @@ class Tenant(models.Model):
                   raise UserError("Email is required")
              return super(Tenant, self).create(vals)
    
-    def write(self, vals):
-        if 'date_of_birth' in vals:
-            birth_date = fields.Date.to_date(vals.get('date_of_birth'))
-            vals['age'] = fields.Date.today().year - birth_date.year
-        return super(Tenant, self).write(vals)
+    # def write(self, vals):
+    #     if 'date_of_birth' in vals:
+    #         birth_date = fields.Date.to_date(vals.get('date_of_birth'))
+    #         vals['age'] = fields.Date.today().year - birth_date.year
+    #     return super(Tenant, self).write(vals)
 
     def copy(self, default=None):
         if self.property_type=='villa':
@@ -109,6 +114,28 @@ class Tenant(models.Model):
         }
         action['context'] = context
         return action
+
+    @api.depends('date_of_birth')
+    @api.constrains('age')
+    def _compute_age(self):
+        for record in self:
+            if record.date_of_birth:
+                today = fields.Date.today()
+                birth_date = fields.Date.to_date(record.date_of_birth)
+                age = fields.Date.today().year - birth_date.year
+                if age < 20:
+                    raise ValidationError("Date of birth cannot be less than 20 year.")
+                record.age = age
+            else:
+                record.age = 0
+
+    @api.constrains('phone','mobile')
+    def _check_phone_mobile(self):
+        for record in self:
+            if record.phone == record.mobile:
+                raise ValidationError("phone and mobile cannot be the same.")
+    
+
 
 
              

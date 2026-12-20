@@ -64,6 +64,9 @@
                         <group>
                             <field name="available"/>
                         </group>
+                        <group>
+                            <field name="available_from"/>
+                        </group>
                           <group>
                             <field name="property_type"/>
                         </group>

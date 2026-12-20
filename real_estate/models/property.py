@@ -1,4 +1,6 @@
 from multiprocessing import context
+from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError
 
 from odoo import models, fields, api
 from odoo.exceptions import AccessError
@@ -6,7 +8,7 @@ from odoo.exceptions import AccessError
 class Property(models.Model):
     _name = 'real_estate.property'
     _description = 'Real Estate Property'
-
+  
     name = fields.Char(string='Property Name', required=True, index=True)
     description = fields.Text(string='Description')
     price = fields.Float(string='Monthly Rent', required=True)    
@@ -142,17 +144,43 @@ class Property(models.Model):
             property.write({'price': new_rent})
 
     
+    @api.constrains('price')
+    def _check_price(self):
+        for record in self:
+            if record.price <= 0:
+                raise ValidationError("Price must be a positive value.")
 
-        
+    @api.constrains('bedrooms')
+    def _check_bedrooms(self):
+        for record in self:
+            if record.bedrooms <= 5:
+                raise ValidationError("Bedrooms must be greater than 5.")
 
+    @api.constrains('available_from')
+    def _check_available_from(self):
+        for record in self:
+            today = fields.Datetime.now()
+            if record.available_from <= today:
+                raise ValidationError("Available from date must be in the future.")
+           
+   
 
   
+    def bulk_assign_mark_available(self):
 
+        self.ensure_one()
+        self.write({
+            'available': True,
+           
+        })
 
-
-
-        
-   
-   
-
-
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': 'Assignments Complete',
+                'message': f'Successfully marked property {self.name} as available.',
+                'type': 'success',
+                'next': {'type': 'ir.actions.act_window_close'},
+            }
+        }

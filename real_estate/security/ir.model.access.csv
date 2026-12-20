@@ -10,3 +10,4 @@ access_payment_methods_user,payment.methods.user,model_payment_methods,base.grou
 access_maintenance_user,maintanance.user,model_maintenance_request,base.group_user,1,1,1,1
 access_maintenance_wizard_user,maintanance_wizard.user,model_maintenance_request_wizard,base.group_user,1,1,1,1
 access_payment_wizard_user,payment_wizard.user,model_payment_wizard,base.group_user,1,1,1,1
+access_maintenance_bulk_wizard_user,maintanance_bulk_wizard.user,model_maintenance_bulk_assign_wizard,base.group_user,1,1,1,1

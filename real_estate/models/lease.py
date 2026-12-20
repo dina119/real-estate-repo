@@ -1,3 +1,5 @@
+from odoo.exceptions import ValidationError
+
 from odoo import models, fields, api
 from odoo.exceptions import UserError
 class Lease(models.Model):
@@ -141,3 +143,11 @@ class Lease(models.Model):
         ])
         for lease in expired_leases:
             lease.write({'state': 'expired'})
+
+    @api.constrains('start_date', 'end_date')
+    def _check_dates(self):
+        """Ensure end date is after start date"""
+        for record in self:
+            if record.start_date and record.end_date:
+                if record.end_date <= record.start_date:
+                    raise ValidationError("End date must be after start date")
