@@ -135,6 +135,9 @@ class Tenant(models.Model):
             if record.phone == record.mobile:
                 raise ValidationError("phone and mobile cannot be the same.")
     
+    def action_print_tenant_summary(self):
+        self.ensure_one()
+        return self.env.ref('real_estate.action_report_tenant_summary').report_action(self)
 
 
 

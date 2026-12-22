@@ -59,7 +59,7 @@
                         <field name="urgency"/>
                         <field name="state"/>
                         <field name="total_cost"/>
-                        <fiels name="actual_cost"/>
+                        <field name="actual_cost"/>
                     </group>
                 </group>
 

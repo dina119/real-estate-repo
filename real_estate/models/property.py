@@ -24,6 +24,7 @@ class Property(models.Model):
     bathrooms=fields.Integer(string='Bathrooms', required=True)
     available_from=fields.Datetime()
     deposit_required=fields.Float(string='Deposit Required', required=True)
+    currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
     monthly_revenue = fields.Float(
         string="Monthly Revenue",
         compute='_compute_monthly_revenue'
@@ -184,3 +185,7 @@ class Property(models.Model):
                 'next': {'type': 'ir.actions.act_window_close'},
             }
         }
+
+    def action_print_property_summary(self):
+        self.ensure_one()
+        return self.env.ref('real_estate.action_report_property_summary').report_action(self)

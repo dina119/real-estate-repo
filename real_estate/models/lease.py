@@ -28,8 +28,9 @@ class Lease(models.Model):
     deposit_paid = fields.Float(string='Deposit Paid')
     payments_ids= fields.One2many('lease.payment', 'lease_id', string='Payments')
     total_amount = fields.Float(string='Total Amount', compute='_compute_total_amount')
-
-
+    total_maintenance_amount=fields.Float(string='Total Maintenance Amount', compute='_compute_total_maintenance')
+    currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
+    maintenance_ids= fields.One2many('maintenance.request', 'lease_id', string='Maintenance Requests')
     state = fields.Selection([
         ('draft', 'Draft'),
         ('active', 'Active'),
@@ -117,7 +118,12 @@ class Lease(models.Model):
     @api.depends('payments_ids','payments_ids.amount')
     def _compute_total_amount(self):
          for lease in self:
-             lease.total_amount = sum(lease.payments_ids.mapped('amount'))       
+             lease.total_amount = sum(lease.payments_ids.mapped('amount'))     
+
+    @api.depends('maintenance_ids.actual_cost')
+    def _compute_total_maintenance(self):
+        for lease in self:
+            lease.total_maintenance_amount = sum(lease.maintenance_ids.mapped('actual_cost'))  
         
     def send_reminder_email(self):
         template_xml_id = 'real_estate.email_template_payment_upcoming'
@@ -151,3 +157,10 @@ class Lease(models.Model):
             if record.start_date and record.end_date:
                 if record.end_date <= record.start_date:
                     raise ValidationError("End date must be after start date")
+
+    def action_print_lease_summary(self):
+        self.ensure_one()
+        return self.env.ref('real_estate.action_report_lease_summary').report_action(self)
+
+
+

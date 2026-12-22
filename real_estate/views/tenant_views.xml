@@ -32,6 +32,7 @@
             <form string="Tenant">
 
                 <header>
+                     <button name="action_print_tenant_summary" string="Print PDF Report" type="object" class="btn-primary"/>
                     <button name="Get_Tenant_Name"
                         string="Get_Tenant_name"
                         type="object"

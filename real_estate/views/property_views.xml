@@ -29,6 +29,7 @@
         <field name="arch" type="xml">
             <form string="Property">
                 <header>
+                     <button name="action_print_property_summary" string="Print PDF Report" type="object" class="btn-primary"/>
                     <button name="mark_as_available"
                         string="Mark as Available"
                         type="object"
