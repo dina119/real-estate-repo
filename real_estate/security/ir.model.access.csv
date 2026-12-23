@@ -11,3 +11,6 @@ access_maintenance_user,maintanance.user,model_maintenance_request,base.group_us
 access_maintenance_wizard_user,maintanance_wizard.user,model_maintenance_request_wizard,base.group_user,1,1,1,1
 access_payment_wizard_user,payment_wizard.user,model_payment_wizard,base.group_user,1,1,1,1
 access_maintenance_bulk_wizard_user,maintanance_bulk_wizard.user,model_maintenance_bulk_assign_wizard,base.group_user,1,1,1,1
+access_property_admin,property admin,model_real_estate_property,base.group_system,1,1,1,1
+access_tenant_admin,tenant admin,model_real_estate_tenant,base.group_system,1,1,1,1
+access_lease_admin,lease admin,model_real_estate_lease,base.group_system,1,1,1,1

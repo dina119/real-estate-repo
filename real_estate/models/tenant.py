@@ -125,6 +125,7 @@ class Tenant(models.Model):
                 age = fields.Date.today().year - birth_date.year
                 if age < 20:
                     raise ValidationError("Date of birth cannot be less than 20 year.")
+                
                 record.age = age
             else:
                 record.age = 0
