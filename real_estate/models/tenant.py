@@ -23,6 +23,7 @@ class Tenant(models.Model):
     lease_ids = fields.One2many('real_estate.lease', 'tenant_id', string='Leases')   
     lease_count=fields.Integer(string="Lease Count", compute='_get_leases') 
     user_id = fields.Many2one('res.users', string='Related User', index=True)
+    created_from_api=fields.Boolean(string='Created from API', default=False)
     prefered_payment_methods = fields.Many2one(
     'payment.methods',
     string='Payment Method'
@@ -32,7 +33,7 @@ class Tenant(models.Model):
         ('house', 'House'),
         ('villa', 'Villa'),
         ('commercial', 'Commercial'),
-    ], string='Property Type', required=True )
+    ], string='Property Type' )
 
     _sql_constraints = [
         ('email_unique', 'UNIQUE(email)', 'Email must be unique! This email is already registered.'),

@@ -14,8 +14,8 @@ class Property(models.Model):
     price = fields.Float(string='Monthly Rent', required=True)    
     bedrooms = fields.Integer(string='Bedrooms', required=True)
     available = fields.Boolean(string='Available', default=True, index=True) 
-    square_feet = fields.Float(string='Square Feet', required=True)
-    Agent_id = fields.Many2one('res.users', string='Agent', required=True, index=True)
+    square_feet = fields.Float(string='Square Feet')
+    Agent_id = fields.Many2one('res.users', string='Agent', index=True)
     lease_ids = fields.One2many('real_estate.lease', 'property_id', string='Leases')   
     # invoice_count = fields.Integer(string="Invoice Count", compute='_get_invoiced')
     lease_count=fields.Integer(string="Lease Count", compute='_get_leases') 
@@ -23,7 +23,9 @@ class Property(models.Model):
     created_date=fields.Datetime(string="Created Date", default=fields.Datetime.now, readonly=True)
     bathrooms=fields.Integer(string='Bathrooms', required=True)
     available_from=fields.Datetime()
-    deposit_required=fields.Float(string='Deposit Required', required=True)
+    deposit_required=fields.Float(string='Deposit Required')
+    external_id=fields.Char(string='External ID')
+    created_from_api=fields.Boolean(string='Created from API', default=False)
     currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
     monthly_revenue = fields.Float(
         string="Monthly Revenue",
@@ -38,8 +40,8 @@ class Property(models.Model):
 
     def mark_as_available(self):
         """Mark property as available"""
-        if not self.env.user.has_group('real_estate.group_property_manager'):
-            raise AccessError("Only Property Managers can mark properties as available.")
+        # if not self.env.user.has_group('real_estate.group_property_manager'):
+        #     raise AccessError("Only Property Managers can mark properties as available.")
         for record in self:
             record.write({'available': True,'description': record.name,})
 

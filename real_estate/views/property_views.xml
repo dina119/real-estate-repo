@@ -181,6 +181,7 @@
                 <separator/>
                 <filter string="Available" name="available" domain="[('available', '=', True)]"/>
                 <filter string="unavailable" name="unavailable" domain="[('available', '=', False)]"/>
+                <filter string="created from API" name="created_from_api" domain="[('created_from_api', '=', True)]"/>
            
             <separator/>
                 <group expand="0" string="Group By">
